@@ -21,7 +21,7 @@ from machine import Pin
 from time import sleep
 
 #Luodaan LED:in elämä
-Led = Pin("LED", Pin.OUT)
+led = Pin("LED", Pin.OUT)
 
 """
 #Esimerkki toiminta, vilkkuu 0.5s ajan ja tauko myös 0.5s
@@ -31,3 +31,53 @@ while True:
     led.off()
     sleep(0.5)
 """
+
+
+#Aika liikkumiseen
+eteenAika = 2.6
+taakseAika = 2.6
+vasenAika = 0.76
+oikeaAika = 0.76
+
+#Funktio ohjeet toiminnoille
+def pysayta():
+    e1.duty_u16(1)
+    e2.duty_u16(1)
+    sleep(1)
+
+#Eteenpäin liikkuminen
+def eteen():
+    m1.value(1)
+    m2.value(1)
+    e1.duty_u16(nopeus)
+    e2.duty_u16(nopeus)
+    sleep(eteenAika)
+    pysayta()
+
+#taaksepäin liikkuminen tarvittaessa
+def taakse():
+    m1.value(0)
+    m2.value(0)
+    e1.duty_u16(nopeus)
+    e2.duty_u16(nopeus)
+    sleep(taakseAika)
+    pysayta()
+
+#Vasemmalle käännös
+def vasen90():
+    m1.value(0)
+    m2.value(1)
+    e1.duty_u16(nopeus)
+    e2.duty_u16(nopeus)
+    sleep(vasenAika)
+    pysayta()
+
+#Oikealle käännös
+def oikea90():
+    m1.value(1)
+    m2.value(0)
+    e1.duty_u16(nopeus)
+    e2.duty_u16(nopeus)
+    sleep(oikeaAika)
+    pysayta()
+
