@@ -79,23 +79,48 @@ while True:
     print("Yhteys muodostettu osoitteesta:", addr)
 
 
-    if "GET /led/on" in request:
+    if "GET /ETEENPÄIN" in request:
 
-        led.on()
-        e1.duty_u16(nopeus)
         m1.value(1)
-        e2.duty_u16(nopeus)
         m2.value(1)
+        e1.duty_u16(nopeus)
+        e2.duty_u16(nopeus)
+        sleep(1)
+        pysayta()
+
+    if "GET /TAAKSEPÄIN" in request:
+        m1.value(0)
+        m2.value(0)
+        e1.duty_u16(nopeus)
+        e2.duty_u16(nopeus)
+        sleep(1)
+        pysayta()
+
+    if "GET /VASEMMALLE" in request:
+        m1.value(0)
+        m2.value(1)
+        e1.duty_u16(nopeus)
+        e2.duty_u16(nopeus)
+        sleep(1)
+        pysayta()
+
+    if "GET /OIKEALLE" in request:
+        m1.value(1)
+        m2.value(0)
+        e1.duty_u16(nopeus)
+        e2.duty_u16(nopeus)
+        sleep(1)
+        pysayta()
 
     html = """
 <html>
  <body>
     <h1>Pico W</h1>
     <p>IP address: """ + ip + """</p>
-    <p><a href="/led/on"><button>SIIRRY ETEENPAIN</button></a></p>
-    <p><a href="/led/on"><button>SIIRRY TAAKSEPÄIN</button></a></p>
-    <p><a href="/led/on"><button>SIIRRY VASEMMALLE</button></a></p>
-    <p><a href="/led/on"><button>SIIRRY OIKEALLE</button></a></p>
+    <p><a href="/ETEENPÄIN"><button>SIIRRY ETEENPAIN</button></a></p>
+    <p><a href="/TAAKSEPÄIN"><button>SIIRRY TAAKSEPÄIN</button></a></p>
+    <p><a href="/VASEMMALLE"><button>SIIRRY VASEMMALLE</button></a></p>
+    <p><a href="/OIKEALLE"><button>SIIRRY OIKEALLE</button></a></p>
  </body>
 </html>
 """
