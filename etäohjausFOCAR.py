@@ -60,7 +60,7 @@ def pysayta():
     e2.duty_u16(1)
     sleep(1)
 
-#Luo sääntö silmukka, joka tarkistaa lämpötilan ja kosteuden muutokset ja lähettää ne MQTT:lle
+#Luo sääntö silmukka, joka liikuttaa Focaria
 while True:
     conn, addr = server.accept()
     request = conn.recv(1024).decode()
@@ -102,6 +102,7 @@ while True:
         sleep(1)
         pysayta()
 
+#Luo verkkosivu, jossa on ohjauspainikkeet
     html = """
 <html>
  <body>
